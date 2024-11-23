@@ -15,10 +15,9 @@ public struct DTID : Hashable, Equatable, CustomStringConvertible, CustomDebugSt
 		if (DTID.mono_clock_serv == 0) {
 			host_get_clock_service(mach_host_self(), SYSTEM_CLOCK, &Self.mono_clock_serv);
 		}
-		
+
 		var mts = mach_timespec_t()
 		clock_get_time(Self.mono_clock_serv, &mts)
-		
 		
 		self.id = (Self.generatedIDs, mts.tv_sec, mts.tv_nsec )
 	
