@@ -10,7 +10,7 @@ public struct DTID : Hashable, Equatable, CustomStringConvertible, CustomDebugSt
 	var id: (serial: UInt32, sec: UInt32, nano: Int32)
 	
 	
-	init() {
+	public init() {
 
 		if (DTID.mono_clock_serv == 0) {
 			host_get_clock_service(mach_host_self(), SYSTEM_CLOCK, &Self.mono_clock_serv);
